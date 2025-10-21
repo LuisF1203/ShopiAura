@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 12,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "enable_viewing_options": true,
+        "enable_quick_add": false,
+        "enable_compare": false,
+        "enable_wishlist": false,
+        "enable_quick_view": false,
+        "enable_sticky_filters": false,
+        "enable_infinite_scroll": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

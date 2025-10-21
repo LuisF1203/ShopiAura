@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "enable_sticky_info": true,
+        "media_size": "large",
+        "media_layout": "thumbnails",
+        "enable_video_looping": false,
+        "hide_variants": false,
+        "enable_variants_selector": true,
+        "enable_payment_button": true,
+        "enable_quantity_selector": true,
+        "enable_pickup_availability": true,
+        "enable_image_zoom": true,
+        "enable_compare": false,
+        "enable_wishlist": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

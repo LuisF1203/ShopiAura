@@ -1,6 +1,31 @@
+"use client"
+
 import Link from "next/link";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function Home() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (status === "authenticated") {
+      router.push("/dashboard");
+    }
+  }, [status, router]);
+
+  if (status === "loading") {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div>Cargando...</div>
+      </div>
+    );
+  }
+
+  if (session) {
+    return null;
+  }
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
@@ -16,10 +41,10 @@ export default function Home() {
               <a href="#pricing" className="text-gray-500 hover:text-gray-900">Pricing</a>
             </nav>
             <Link
-              href="/editor"
+              href="/login"
               className="bg-black text-white px-4 py-2 hover:bg-gray-800 transition-colors"
             >
-              Create Theme
+              Login
             </Link>
           </div>
         </div>
@@ -40,7 +65,7 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/editor"
+                href="/login"
                 className="bg-black text-white px-8 py-4 text-lg hover:bg-gray-800 transition-colors"
               >
                 Start Creating
@@ -131,7 +156,7 @@ export default function Home() {
           <h2 className="text-3xl font-bold mb-4">Ready to Create Your Theme?</h2>
           <p className="text-xl text-gray-300 mb-8">Start building your perfect Shopify theme today</p>
           <Link
-            href="/editor"
+            href="/login"
             className="bg-white text-black px-8 py-4 text-lg hover:bg-gray-100 transition-colors"
           >
             Get Started Now

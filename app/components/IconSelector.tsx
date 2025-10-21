@@ -67,12 +67,12 @@ export default function IconSelector({ onIconSelect, onClose, isOpen }: IconSele
               placeholder="Buscar iconos..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="flex-1 px-3 py-2 bg-gray-800 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400"
+              className="flex-1 px-3 py-2 bg-gray-800 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500 placeholder-gray-400"
             />
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="px-3 py-2 bg-gray-800 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-3 py-2 bg-gray-800 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500"
             >
               {Object.keys(ICON_CATEGORIES).map(category => (
                 <option key={category} value={category}>
@@ -83,11 +83,11 @@ export default function IconSelector({ onIconSelect, onClose, isOpen }: IconSele
           </div>
           
           {selectedIcon && (
-            <div className="flex items-center gap-2 p-2 bg-blue-900 rounded-md">
-              <div className="text-blue-300">
+            <div className="flex items-center gap-2 p-2 bg-gray-800 rounded-md">
+              <div className="text-gray-300">
                 {React.createElement(selectedIcon.component, { size: 20 })}
               </div>
-              <span className="text-sm font-medium text-blue-100">
+              <span className="text-sm font-medium text-gray-200">
                 {selectedIcon.prefix}{selectedIcon.name}
               </span>
             </div>
@@ -108,7 +108,7 @@ export default function IconSelector({ onIconSelect, onClose, isOpen }: IconSele
                   onClick={() => handleIconClick(iconInfo)}
                   className={`p-3 rounded-lg border-2 transition-all hover:bg-gray-700 ${
                     isSelected 
-                      ? 'border-blue-500 bg-blue-900' 
+                      ? 'border-gray-500 bg-gray-800' 
                       : 'border-gray-600 hover:border-gray-500'
                   }`}
                   title={`${iconInfo.prefix}${iconInfo.name}`}
@@ -141,7 +141,7 @@ export default function IconSelector({ onIconSelect, onClose, isOpen }: IconSele
           <button
             onClick={handleConfirm}
             disabled={!selectedIcon}
-            className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors"
+            className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800 disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors"
           >
             Seleccionar
           </button>
